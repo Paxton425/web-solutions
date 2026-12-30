@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Explore services and begin a project enquiry",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "service discovery",
+      "navigation to project enquiry",
+      "required enquiry validation",
+      "project brief preparation"
+    ],
+    "description": "Verifies a visitor can navigate from the services section to the enquiry form and prepare a complete project brief.",
+    "steps": [
+      "Open the services section and review the business website, web application and e-commerce services",
+      "Choose Start a project",
+      "Submit the enquiry form with the required fields empty",
+      "Enter a name, valid email address and project description",
+      "Submit the form"
+    ],
+    "expected": "The empty form shows a validation message. A complete enquiry is copied and the form confirms that the brief is ready to send."
+  },
+  {
+    "name": "Review illustrative work and project process",
+    "viewport": "desktop",
+    "covers": [
+      "concept portfolio disclosure",
+      "project process information",
+      "responsive project content"
+    ],
+    "description": "Verifies the work section clearly labels concept directions and the process section explains the four project stages.",
+    "steps": [
+      "Navigate to Selected work",
+      "Review the three concept cards and their disclosure",
+      "Navigate to Our approach",
+      "Review Understand, Design, Develop and Launch & grow"
+    ],
+    "expected": "The portfolio is clearly identified as concept work rather than client case studies, and all four project stages are visible."
+  },
+  {
+    "name": "Expand and collapse FAQ answers on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "FAQ accordion interaction",
+      "mobile navigation",
+      "mobile enquiry form"
+    ],
+    "description": "Verifies FAQ answers can be expanded and collapsed and the mobile navigation and enquiry form remain usable.",
+    "steps": [
+      "Open the mobile navigation menu",
+      "Navigate to FAQs",
+      "Expand a question that is not currently open",
+      "Tap the same question again to collapse it",
+      "Navigate to the project enquiry form"
+    ],
+    "expected": "The selected FAQ answer opens and closes on demand, and the mobile navigation reaches the enquiry form."
+  }
+]
