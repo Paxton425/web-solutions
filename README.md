@@ -2,7 +2,7 @@
 
 A responsive web development services website built with React, TypeScript and Vite.
 
-**Live website:** https://web-solutions-hxxfgg.v2.appdeploy.ai/
+**Live website:** 
 
 ## Features
 
