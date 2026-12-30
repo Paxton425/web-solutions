@@ -1,57 +1,20 @@
 import { useState } from 'react';
 import {
-  ArrowDownRight,
-  ArrowRight,
   ArrowUpRight,
   Braces,
   Check,
   ChevronDown,
-  Code2,
   Layers3,
-  Menu,
-  MonitorSmartphone,
   MousePointer2,
   Send,
-  ShieldCheck,
   Sparkles,
-  X,
   Zap,
 } from 'lucide-react';
 
-const services = [
-  {
-    n: '01',
-    icon: MonitorSmartphone,
-    title: 'Business websites',
-    text: 'A confident online home for your business. Clear messaging, considered design and a smooth experience on every screen.',
-    tags: ['Responsive design', 'Custom layouts', 'SEO foundations'],
-  },
-  {
-    n: '02',
-    icon: Code2,
-    title: 'Web applications',
-    text: 'Purpose-built tools that make work easier — from customer portals to internal systems and interactive platforms.',
-    tags: [
-      'Custom functionality',
-      'Secure architecture',
-      'Scalable foundations',
-    ],
-  },
-  {
-    n: '03',
-    icon: Layers3,
-    title: 'E-commerce',
-    text: 'Make it easy for customers to discover, understand and buy what you offer with a storefront built around your products.',
-    tags: ['Product catalogues', 'Checkout integration', 'Order journeys'],
-  },
-  {
-    n: '04',
-    icon: ShieldCheck,
-    title: 'Maintenance & support',
-    text: 'Keep your website healthy after launch with practical updates, improvements and ongoing technical care.',
-    tags: ['Content updates', 'Bug fixes', 'Performance checks'],
-  },
-];
+import Header from './components/Header'
+import HeroSection from './components/HeroSection';
+import ServicesSection from './components/ServicesSection';
+import Footer from './components/footer';
 
 const projects = [
   {
@@ -104,7 +67,6 @@ const faqs = [
 ];
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [form, setForm] = useState({
     name: '',
@@ -151,111 +113,9 @@ ${form.details}`;
 
   return (
     <div className="site-shell">
-      <div className="announcement">
-        <span className="live-dot" /> INDEPENDENT WEB DEVELOPMENT STUDIO{' '}
-        <span className="announcement-right">
-          BUILT AROUND YOUR BUSINESS <ArrowUpRight size={13} />
-        </span>
-      </div>
-      <header className="nav-wrap">
-        <a className="brand" href="#top" aria-label="Web Solutions home">
-          <span className="brand-symbol">
-            W<span>.</span>
-          </span>
-          <span>
-            WEB
-            <br />
-            SOLUTIONS
-          </span>
-        </a>
-        <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-          <a href="#services" onClick={() => setMenuOpen(false)}>
-            What we do
-          </a>
-          <a href="#work" onClick={() => setMenuOpen(false)}>
-            Selected work
-          </a>
-          <a href="#process" onClick={() => setMenuOpen(false)}>
-            Our approach
-          </a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>
-            FAQs
-          </a>
-        </nav>
-        <a className="nav-cta" href="#contact">
-          Start a project <ArrowUpRight size={15} />
-        </a>
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(v => !v)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-      </header>
-
+      <Header />
       <main id="top">
-        <section className="hero">
-          <div className="hero-grid" />
-          <div className="hero-copy">            <div className="eyebrow">
-              <span>WEB DESIGN</span>
-              <i /> <span>DEVELOPMENT</span>
-              <i /> <span>DIGITAL THINKING</span>
-            </div>
-            <h1>
-              Good ideas
-              <br />
-              deserve a <em>better</em>
-              <br />
-              <span className="outlined">website.</span>
-            </h1>
-            <p className="hero-intro">
-              We design and build thoughtful digital experiences that help
-              businesses look credible, work smarter and move forward.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#contact">
-                Tell us what you need <ArrowUpRight size={17} />
-              </a>
-              <a className="text-link" href="#services">
-                Explore services <ArrowDownRight size={16} />
-              </a>
-            </div>
-            <div className="hero-foot">
-              <span>DESIGNED WITH PURPOSE.</span>
-              <span>DEVELOPED WITH CARE.</span>
-              <span>01 — 04</span>
-            </div>
-          </div>
-          <div
-            className="hero-art"
-            aria-label="Abstract graphic representing web design and development"
-          >
-            <div className="art-top">
-              <span>WS / DIGITAL STUDIO</span>
-              <span>EST. FOR WHAT'S NEXT</span>
-            </div>
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-core">
-              <span>W</span>
-              <b>.</b>
-            </div>
-            <div className="art-cross cross-one" />
-            <div className="art-cross cross-two" />
-            <div className="art-coordinate">
-              -26.2041° / 28.0473°
-              <br />
-              CREATIVE / TECHNICAL
-            </div>
-            <div className="art-bottom">
-              <span>IDEA → INTERFACE</span>
-              <span>SCROLL TO EXPLORE ↓</span>
-            </div>
-          </div>
-          <div className="hero-side-note">DIGITAL, MADE USEFUL — 2026</div>
-        </section>
-
+        <HeroSection />
         <section className="intro-strip">
           <span className="strip-label">THE SHORT VERSION</span>
           <p>
@@ -265,51 +125,7 @@ ${form.details}`;
           <span className="strip-index">[ 001 ]</span>
         </section>
 
-        <section className="section services-section" id="services">
-          <div className="section-head">
-            <div>
-              <div className="eyebrow dark-eye">01 / WHAT WE DO</div>
-              <h2>
-                Digital work.
-                <br />
-                <em>Real purpose.</em>
-              </h2>
-            </div>
-            <p className="section-aside">
-              From your first online presence to a custom platform, we bring
-              design thinking and practical development together.
-            </p>
-          </div>
-          <div className="service-list">
-            {services.map(item => {
-              const Icon = item.icon;
-              return (
-                <article className="service-row" key={item.n}>
-                  <div className="service-number">{item.n}</div>
-                  <div className="service-icon">
-                    <Icon size={22} strokeWidth={1.5} />
-                  </div>
-                  <div className="service-main">
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                    <div className="service-tags">
-                      {item.tags.map(tag => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                  <a
-                    className="round-arrow"
-                    href="#contact"
-                    aria-label={`Enquire about ${item.title}`}
-                  >
-                    <ArrowUpRight size={19} />
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+        <ServicesSection />
 
         <section className="work-section" id="work">
           <div className="section work-inner">
@@ -594,31 +410,7 @@ ${form.details}`;
           </form>
         </section>
       </main>
-      <footer>
-        <a className="brand footer-brand" href="#top">
-          <span className="brand-symbol">
-            W<span>.</span>
-          </span>
-          <span>
-            WEB
-            <br />
-            SOLUTIONS
-          </span>
-        </a>
-        <p>
-          Thoughtful websites. Useful technology.
-          <br />
-          Built around your business.
-        </p>
-        <a className="back-top" href="#top">
-          BACK TO TOP <ArrowUpRight size={15} />
-        </a>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} WEB SOLUTIONS</span>
-          <span>INDEPENDENT BY DESIGN. PRACTICAL BY NATURE.</span>
-          <span>MADE WITH INTENTION.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
